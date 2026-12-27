@@ -17,7 +17,7 @@ Avoid typing the same flag values repeatedly every time by setting environment v
 |        `TDL_PROXY`        |        `--proxy`        |
 |       `TDL_STORAGE`       |       `--storage`       |
 |        `TDL_DEBUG`        |        `--debug`        |
-|        `TDL_SIZE`         |       `-s/--size`       |
+|        `TDL_DELAY`        |        `--delay`        |
 |       `TDL_THREADS`       |     `-t/--threads`      |
 |        `TDL_LIMIT`        |      `-l/--limit`       |
 |        `TDL_POOL`         |        `--pool`         |
@@ -25,6 +25,8 @@ Avoid typing the same flag values repeatedly every time by setting environment v
 |  `TDL_RECONNECT_TIMEOUT`  |  `--reconnect-timeout`  |
 | `TDL_DISABLE_PROGRESS_PS` | `--disable-progress-ps` |
 |      `TDL_TEMPLATE`       |     dl `--template`     |
+
+Set `TDL_DELAY` to a duration such as `5s`. The `-s/--size` flag is deprecated. Transfers default to the maximum part size.
 
 {{< hint warning >}}
 - `TDL_STORAGE` format in env is different from that in flags: `{"type": "bolt", "path": "/path/to/data-dir"}` (JSON object).

@@ -278,10 +278,10 @@ go1.21.13 linux/amd64
 
 ## Source
 
-To build the extended edition of `tdl` from source you must:
+To build `tdl` from source, prepare the following tools.
 
 1. Install [Git](https://git-scm.com/)
-2. Install [Go](https://go.dev/) version 1.25 or later
+2. Install [Go](https://go.dev/) version 1.25.8 or later as specified in `go.mod` and `go.work`
 3. Update your `PATH` environment variable as described in the Go documentation
 
 {{< hint info >}}
@@ -291,7 +291,14 @@ directory in the `GOPATH` list. Otherwise, binaries are installed to the `bin` s
 default `GOPATH` (`$HOME/go` or `%USERPROFILE%\go`).
 {{< /hint >}}
 
-Then build:
+Build the current checkout from its root. Keep `go.work` enabled so Go uses the local `core` and `extension` modules.
+
+{{< command >}}
+go build -o tdl .
+./tdl version
+{{< /command >}}
+
+On Windows use `go build -o tdl.exe .` and `.\tdl.exe version`. To install the latest upstream release separately, use the following commands.
 
 {{< command >}}
 go install github.com/iyear/tdl@latest

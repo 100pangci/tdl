@@ -7,12 +7,7 @@ weight: 10
 
 全局配置是可以在每个命令中设置的选项。
 
-{{< hint info >}}
-**每次都设置全局配置！**
-
-全局配置**不代表**配置会被持久化或者只需要在全局设置一次，它们只会在当前命令中生效。
-你需要在每一个命令中设置它们。
-{{< /hint >}}
+全局选项仅对当前命令生效。常用值可通过[环境变量](/zh/more/env/)复用，显式传入的命令行参数优先。
 
 ## `-n/--ns`
 
@@ -65,7 +60,7 @@ tdl --ntp pool.ntp.org
 
 ## `--reconnect-timeout`
 
-设置 Telegram 连接的重连超时。默认值：`2m`。
+设置 Telegram 连接的重连超时。默认值：`5m`。
 
 {{< hint info >}}
 如果您的网络不稳定，请将超时设置为更长时间或0（无限）。
@@ -81,6 +76,14 @@ tdl --reconnect-timeout 1m30s
 
 {{< command >}}
 tdl --debug
+{{< /command >}}
+
+## `-t/--threads` 和 `-l/--limit`
+
+`--threads` 控制每个文件的传输线程数，默认 `4`。`--limit` 控制并发任务数，默认 `2`。例如，下面的命令一次只上传一个文件，每个文件使用两个传输线程。
+
+{{< command >}}
+tdl up -p /path/to/files -l 1 -t 2
 {{< /command >}}
 
 ## `--pool`

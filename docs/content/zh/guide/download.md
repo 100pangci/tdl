@@ -49,7 +49,7 @@ tdl dl \
 
 ## 自定义目录：
 
-将文件下载到自定义目录
+默认下载目录是当前工作目录下的 `downloads`。使用 `-d` 或 `--dir` 可指定其他目录，目录不存在时会自动创建。
 
 {{< command >}}
 tdl dl -u https://t.me/tdl/1 -d /path/to/dir
@@ -175,7 +175,7 @@ tdl dl -u https://t.me/tdl/1 --restart
 
 ## HTTP 文件服务器
 
-将文件暴露为 HTTP 服务器，而不使用内置下载它们
+`--serve` 通过 HTTP 提供文件，默认端口为 `8080`。终端显示的 `localhost` 是访问示例。服务实际监听 `:端口`，其他机器也可能访问，请限制网络访问范围。
 
 {{< hint info >}}
 当您想要使用下载管理器（如 `aria2`/`wget`/`axel`/`IDM`）下载文件时，适合使用此选项。

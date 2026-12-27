@@ -52,7 +52,7 @@ tdl dl \
 
 ## Custom Destination:
 
-Download files to custom directory
+The default directory is `downloads` under the current working directory. Use `-d` or `--dir` to select another directory. Missing directories are created automatically.
 
 {{< command >}}
 tdl dl -u https://t.me/tdl/1 -d /path/to/dir
@@ -180,7 +180,7 @@ tdl dl -u https://t.me/tdl/1 --restart
 
 ## Serve
 
-Expose the files as an HTTP server instead of downloading them with built-in downloader
+`--serve` makes files available over HTTP on port `8080` by default. The displayed `localhost` URL is an example. The server binds to `:port`, so other machines may be able to reach it. Restrict network access accordingly.
 
 {{< hint info >}}
 This is useful when you want to download files with a download manager like `aria2`/`wget`/`axel`/`IDM`...

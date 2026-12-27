@@ -37,6 +37,8 @@
 
 ## 文档
 
+当前源码对应的 [下载指南](docs/content/zh/guide/download.md) 说明如何通过 `--video-quality` 选择画质。[上传指南](docs/content/zh/guide/upload.md) 介绍 `--group` 相册分组，[转发指南](docs/content/zh/guide/forward.md) 说明如何恢复中断的任务。已安装版本的参数可通过 `tdl dl --help`、`tdl up --help` 和 `tdl forward --help` 核对。
+
 请参考 [文档](https://docs.iyear.me/tdl/zh/).
 
 ## 赞助者

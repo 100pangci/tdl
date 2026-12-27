@@ -32,6 +32,8 @@ It reaches my proxy's speed limit, and the **speed depends on whether you are a 
 
 ## Documentation
 
+For this checkout, see [download quality](docs/content/en/guide/download.md) (`--video-quality`), [album uploads](docs/content/en/guide/upload.md) (`--group`) and [resuming a forward](docs/content/en/guide/forward.md) (`--continue`). Check the flags available in your installed version with `tdl dl --help`, `tdl up --help` and `tdl forward --help`.
+
 Please refer to the [documentation](https://docs.iyear.me/tdl/).
 
 ## Sponsors
