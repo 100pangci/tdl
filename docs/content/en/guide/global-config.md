@@ -7,12 +7,7 @@ weight: 10
 
 Global config is some CLI flags that can be set in every command.
 
-{{< hint info >}}
-**Set Global Config EVERYTIME!**
-
-Global config **does not mean** that the configuration will be persisted or only need to be set once in global settings, they will only take effect in the current command.
-You need to set them in each command.
-{{< /hint >}}
+Global flags apply to the current command. Use [environment variables](/more/env/) to reuse settings across runs. Explicit flags take precedence.
 
 ## `-n/--ns`
 
@@ -65,7 +60,7 @@ tdl --ntp pool.ntp.org
 
 ## `--reconnect-timeout`
 
-Set Telegram client reconnect timeout. Default: `2m`.
+Set Telegram client reconnect timeout. Default: `5m`.
 
 {{< hint info >}}
 Set higher timeout or 0(INF) if your network is poor.
@@ -81,6 +76,14 @@ Enable debug level log. Default: `false`.
 
 {{< command >}}
 tdl --debug
+{{< /command >}}
+
+## `-t/--threads` and `-l/--limit`
+
+`--threads` sets the transfer threads per file (default `4`). `--limit` sets the number of concurrent tasks (default `2`). This example uploads one file at a time using two transfer threads per file.
+
+{{< command >}}
+tdl up -p /path/to/files -l 1 -t 2
 {{< /command >}}
 
 ## `--pool`

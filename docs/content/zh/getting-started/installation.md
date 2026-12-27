@@ -277,17 +277,24 @@ go1.21.13 linux/amd64
 
 ## 源代码
 
-要从源代码构建 `tdl` 的扩展版本，您必须：
+准备以下工具后可从源码构建 `tdl`。
 
 1. 安装 [Git](https://git-scm.com/)
-2. 安装 Go 的 1.25 版本或更高版本
+2. 安装 Go 1.25.8 或更高版本（见 `go.mod` 和 `go.work`）
 3. 根据 Go 文档中的描述更新您的 `PATH` 环境变量
 
 {{< hint info >}}
 安装目录由 `GOPATH` 和 `GOBIN` 环境变量控制。如果设置了 `GOBIN`，则二进制文件将安装到该目录。如果设置了 `GOPATH`，则二进制文件将安装到 `GOPATH` 列表中第一个目录的 `bin` 子目录。否则，二进制文件将安装到默认的 `GOPATH` 的 `bin` 子目录（`$HOME/go` 或 `%USERPROFILE%\go`）。
 {{< /hint >}}
 
-然后构建：
+在本仓库根目录构建当前检出版本。保留 `go.work`，以便同时使用本地的 `core` 和 `extension` 模块。
+
+{{< command >}}
+go build -o tdl .
+./tdl version
+{{< /command >}}
+
+Windows 下使用 `go build -o tdl.exe .` 和 `.\tdl.exe version`。如果要安装上游最新发布版，可单独使用以下命令。
 
 {{< command >}}
 go install github.com/iyear/tdl@latest
